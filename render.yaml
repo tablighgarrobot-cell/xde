@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: football-transfer-market
+    numInstances: 1
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: BOT_CUSTOM_EMOJI
+        sync: false
+      - key: BOT_BUTTON_CUSTOM_EMOJI
+        sync: false
+      - key: CHANNEL_CUSTOM_EMOJI
+        sync: false
+      - key: DB_PATH
+        value: /var/data/market.db
+    disk:
+      name: football-transfer-market-data
+      mountPath: /var/data
+      sizeGB: 1
